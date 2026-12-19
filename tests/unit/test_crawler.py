@@ -23,6 +23,13 @@ import merhist.item
 import merhist.xpath
 
 
+def _is_transaction_row_title(value: str) -> bool:
+    """取引ページの行タイトルのセレクタか（末尾が同じ "/span" の行本文 span は除く）。"""
+    return value.endswith(merhist.xpath.TRANSACTION_ROW_TITLE) and not value.endswith(
+        merhist.xpath.TRANSACTION_ROW_BODY_SPAN
+    )
+
+
 class TestFetchItemDetail:
     """fetch_item_detail のテスト"""
 
@@ -604,9 +611,9 @@ class TestFetchItemTransactionNormal:
         def find_by_value(value):
             if "img" in value:
                 return thumb
-            if "title" in value:
+            if _is_transaction_row_title(value):
                 return title
-            if "span" in value:
+            if value.endswith(merhist.xpath.TRANSACTION_ROW_BODY_SPAN):
                 return body_span
             return thumb
 
@@ -640,9 +647,9 @@ class TestFetchItemTransactionNormal:
         def find_by_value(value):
             if "img" in value:
                 return thumb
-            if "title" in value:
+            if _is_transaction_row_title(value):
                 return title
-            if "span" in value:
+            if value.endswith(merhist.xpath.TRANSACTION_ROW_BODY_SPAN):
                 return body_span
             return thumb
 
@@ -883,13 +890,13 @@ class TestFetchItemTransactionNormalPriceParsing:
         def find_by_value(value):
             if "img" in value:
                 return thumb
-            if "title" in value:
+            if _is_transaction_row_title(value):
                 title_calls[0] += 1
                 title.text = "購入日時" if title_calls[0] == 1 else "商品代金"
                 return title
-            if "span" in value:
+            if value.endswith(merhist.xpath.TRANSACTION_ROW_BODY_SPAN):
                 return body_span
-            if "body" in value:
+            if value.endswith(merhist.xpath.TRANSACTION_ROW_BODY):
                 return body
             return thumb
 
@@ -929,13 +936,13 @@ class TestFetchItemTransactionNormalPriceParsing:
         def find_by_value(value):
             if "img" in value:
                 return thumb
-            if "title" in value:
+            if _is_transaction_row_title(value):
                 title_calls[0] += 1
                 title.text = "購入日時" if title_calls[0] == 1 else "商品代金"
                 return title
-            if "span" in value:
+            if value.endswith(merhist.xpath.TRANSACTION_ROW_BODY_SPAN):
                 return body_span
-            if "body" in value:
+            if value.endswith(merhist.xpath.TRANSACTION_ROW_BODY):
                 return body
             return thumb
 

@@ -36,13 +36,17 @@ ITEM_DESC_DELETED = '//div[contains(@class, "merEmptyState")]//p[contains(text()
 # 取引ページ（通常メルカリ）
 # =============================================================================
 
+# NOTE: ページ改修 (2026-12) で merDisplayRow / title__ / body__ / number__ といった class が無くなり、
+# 各行は <div><span>項目名</span><div>値</div></div> の構造になった。class はハッシュ化されているため、
+# data-testid のコンテナからの構造で特定する（"….item-object" 等の入れ子の testid は除外する）。
 TRANSACTION_INFO_ROW = (
-    '//div[contains(@data-testid, "transaction:information-for-")]//div[contains(@class, "merDisplayRow")]'
+    '//div[starts-with(@data-testid, "transaction:information-for-") and not(contains(@data-testid, "."))]'
+    "/div/div[span and div]"
 )
-TRANSACTION_ROW_TITLE = '//div[contains(@class, "title__")]/*[self::span or self::div]'
-TRANSACTION_ROW_BODY = '//div[contains(@class, "body__")]'
-TRANSACTION_ROW_BODY_SPAN = '//div[contains(@class, "body__")]/span'
-TRANSACTION_ROW_NUMBER = './/span[contains(@class, "number__")]'
+TRANSACTION_ROW_TITLE = "/span"
+TRANSACTION_ROW_BODY = "/div"
+TRANSACTION_ROW_BODY_SPAN = "/div/span"
+TRANSACTION_ROW_NUMBER = './/span[normalize-space(.)="¥"]/following-sibling::span'
 TRANSACTION_PAGE_ERROR = (
     '//div[contains(@class, "merEmptyState")]//p[contains(text(), "ページの読み込みに失敗")]'
 )
