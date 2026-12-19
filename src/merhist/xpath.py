@@ -14,7 +14,8 @@ from __future__ import annotations
 
 # ナビゲーション・ローディング
 NAVIGATION_TOP = '//div[@class="merNavigationTop"]'
-NOTIFICATION_BUTTON = '//button[contains(@class, "iconButton") and @aria-label="お知らせ"]'
+# NOTE: ヘッダー改修 (2026-12) で class がハッシュ化され aria-label も廃止されたため data-testid で特定する
+NOTIFICATION_BUTTON = '//button[@data-testid="notifications-icon-button"]'
 LOADING_ICON = '//div[contains(@class, "merIconLoading")]'
 
 # =============================================================================
